@@ -1,0 +1,11 @@
+{
+  "name": "zena-koans",
+  "version": "0.1.0",
+  "scripts": {
+    "test": {
+      "command": "zena run koans/path_to_enlightenment.zena",
+      "files": ["koans/**/*.zena", "src/**/*.zena"],
+      "output": []
+    }
+  }
+}

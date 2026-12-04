@@ -1,0 +1,68 @@
+// Variables: https://zena-lang.dev/reference/variables/
+// Conditionals: https://zena-lang.dev/reference/conditionals/
+// Loops: https://zena-lang.dev/reference/loops/
+// Tail calls: https://zena-lang.dev/reference/functions/#tail-calls
+// `totalFuel` is in src/fuel.zena. Read it before these koans.
+import {suite, test} from 'zena:test';
+import {equal} from 'zena:assert';
+import {div} from 'zena:math';
+import {totalFuel} from 'zena-koans/fuel';
+import {__} from './blank.zena';
+
+function sumTo(n: i32, total: i32): i32 {
+  if (n == 0) {
+    return total;
+  }
+  tail return sumTo(n - 1, total + n);
+}
+
+export let koans = suite(
+  'about_control_flow.zena',
+  () => {
+    test(
+      'a `var` can change',
+      () => {
+        var n = 1;
+        n += 2;
+        n *= 5;
+        equal(n, __<i32>());
+      }
+    );
+
+    test(
+      '`if` is an expression that gives a value',
+      () => {
+        let mass = 12;
+        let size = if (mass > 10) 'heavy' else 'light';
+        equal(size, __<String>());
+      }
+    );
+
+    test(
+      'a `while` loop repeats until its condition is false',
+      () => {
+        var n = 100;
+        var halvings = 0;
+        while (n > 1) {
+          n = div(n, 2);
+          halvings += 1;
+        }
+        equal(halvings, __<i32>());
+      }
+    );
+
+    test(
+      'totalFuel adds the fuel needed to carry the fuel',
+      () => {
+        equal(totalFuel(1969), __<i32>());
+      }
+    );
+
+    test(
+      '`tail return` makes a recursive call that cannot overflow the stack',
+      () => {
+        equal(sumTo(10000, 0), __<i32>());
+      }
+    );
+  }
+);

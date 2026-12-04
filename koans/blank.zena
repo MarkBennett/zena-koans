@@ -1,0 +1,7 @@
+/**
+ * A blank in a koan. Replace `__<T>()` with a value of type `T` that makes
+ * the koan pass: `__<i32>()` might become `3`.
+ */
+export function __<T>(): T {
+  throw new Error('fill in the blank');
+}

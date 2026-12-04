@@ -1,0 +1,31 @@
+// Each koan is a small test with a blank, `__<T>()`, standing in for a value
+// of type `T`. Replace the blank with the value that makes the koan pass.
+import {suite, test} from 'zena:test';
+import {equal, isTrue} from 'zena:assert';
+import {__} from './blank.zena';
+
+export let koans = suite(
+  'about_asserts.zena',
+  () => {
+    test(
+      'isTrue passes when given true',
+      () => {
+        isTrue(__<boolean>());
+      }
+    );
+
+    test(
+      'equal passes when both values are the same',
+      () => {
+        equal(1 + 1, __<i32>());
+      }
+    );
+
+    test(
+      'a blank can stand for any type',
+      () => {
+        equal('ze' + 'na', __<String>());
+      }
+    );
+  }
+);

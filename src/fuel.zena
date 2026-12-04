@@ -1,0 +1,32 @@
+// Fuel for a spaceship, after the first puzzle of Advent of Code 2019
+// (https://adventofcode.com/2019/day/1). The koans ask what these functions
+// return, so read them as you go.
+import {div} from 'zena:math';
+import {parseI32} from 'zena:core';
+
+export function fuel(mass: i32): i32 {
+  return div(mass, 3) - 2;
+}
+
+export function totalFuel(mass: i32): i32 {
+  let next = fuel(mass);
+  return if (next < 0) 0 else next + totalFuel(next);
+}
+
+export function sumFuel(masses: Array<i32>): i32 {
+  return masses.fold(0, (sum, mass) => sum + fuel(mass));
+}
+
+export function parseMasses(input: String): Array<i32> {
+  return input
+    .trim()
+    .split('\n')
+    .map(
+      (line) => {
+        if (let (true, n) = parseI32(line.trim())) {
+          return n;
+        }
+        throw new Error(`not a number: '${line}'`);
+      }
+    );
+}

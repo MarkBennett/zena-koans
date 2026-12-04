@@ -1,0 +1,99 @@
+// Arrays: https://zena-lang.dev/reference/arrays/
+// `sumFuel` is in src/fuel.zena. Read it before these koans.
+import {suite, test} from 'zena:test';
+import {equal} from 'zena:assert';
+import {sumFuel} from 'zena-koans/fuel';
+import {__} from './blank.zena';
+
+export let koans = suite(
+  'about_arrays.zena',
+  () => {
+    test(
+      'an array knows its length',
+      () => {
+        equal([3, 1, 4].length, __<i32>());
+      }
+    );
+
+    test(
+      'indexes start at zero',
+      () => {
+        equal([3, 1, 4][1], __<i32>());
+      }
+    );
+
+    test(
+      '`for … in` visits each element',
+      () => {
+        var total = 0;
+        for (let n in [3, 1, 4]) {
+          total += n;
+        }
+        equal(total, __<i32>());
+      }
+    );
+
+    test(
+      'a range stops before its end',
+      () => {
+        var total = 0;
+        for (let i in 0..4) {
+          total += i;
+        }
+        equal(total, __<i32>());
+      }
+    );
+
+    test(
+      'an array literal is fixed; a GrowableArray can push',
+      () => {
+        let masses = new GrowableArray<i32>();
+        masses.push(12);
+        masses.push(14);
+        equal(masses.length, __<i32>());
+      }
+    );
+
+    test(
+      '`==` on arrays asks whether they are the same array',
+      () => {
+        equal([1, 2] == [1, 2], __<boolean>());
+      }
+    );
+
+    test(
+      '`contentEquals` compares the elements',
+      () => {
+        equal([1, 2].contentEquals([1, 2]), __<boolean>());
+      }
+    );
+
+    test(
+      '`map` makes a new array from each element',
+      () => {
+        equal([1, 2, 3].map((n) => n * n)[2], __<i32>());
+      }
+    );
+
+    test(
+      '`fold` carries a running total through the array',
+      () => {
+        equal([1, 2, 3, 4].fold(10, (total, n) => total + n), __<i32>());
+      }
+    );
+
+    test(
+      'sumFuel adds up the fuel for every module',
+      () => {
+        equal(sumFuel([12, 14, 1969, 100756]), __<i32>());
+      }
+    );
+
+    test(
+      'a ship with no modules needs no fuel',
+      () => {
+        equal(sumFuel([]), __<i32>());
+      }
+    );
+  }
+);

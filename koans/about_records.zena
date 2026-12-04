@@ -1,0 +1,82 @@
+// Records: https://zena-lang.dev/reference/records/
+import {suite, test} from 'zena:test';
+import {equal} from 'zena:assert';
+import {__} from './blank.zena';
+
+type Point = {x: i32, y: i32};
+
+function add(a: Point, b: Point): Point {
+  return { x: a.x + b.x, y: a.y + b.y };
+}
+
+function manhattan(p: Point) {
+  return p.x + p.y;
+}
+
+export let koans = suite(
+  'about_records.zena',
+  () => {
+    test(
+      'a field is read with a dot',
+      () => {
+        let point = { x: 3, y: 4 };
+        equal(point.y, __<i32>());
+      }
+    );
+
+    test(
+      'records with the same fields are equal',
+      () => {
+        equal({ x: 1, y: 2 } == { x: 1, y: 2 }, __<boolean>());
+      }
+    );
+
+    test(
+      'a record literal is a value you can write as an answer',
+      () => {
+        equal(add({ x: 1, y: 2 }, { x: 3, y: 4 }), __<Point>());
+      }
+    );
+
+    test(
+      'a variable can fill the field of the same name',
+      () => {
+        let x = 10;
+        let y = 20;
+        equal({ x: x, y: y }, { x: __<i32>(), y: __<i32>() });
+      }
+    );
+
+    test(
+      'destructuring takes the fields out again',
+      () => {
+        let {x, y} = { x: 5, y: 6 };
+        equal(x * y, __<i32>());
+      }
+    );
+
+    test(
+      'destructuring can rename a field',
+      () => {
+        let {x as across, y as down} = { x: 7, y: 8 };
+        equal(down - across, __<i32>());
+      }
+    );
+
+    test(
+      'spread copies a record, and a later field replaces an earlier one',
+      () => {
+        let start = { x: 1, y: 2 };
+        equal({ ...start, x: 99 }, __<Point>());
+      }
+    );
+
+    test(
+      'a record with extra fields fits a type that needs fewer',
+      () => {
+        let corner = { x: 3, y: 4, z: 5 };
+        equal(manhattan(corner), __<i32>());
+      }
+    );
+  }
+);
