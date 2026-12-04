@@ -4,6 +4,9 @@
 // Parthenon took thousands of workers, each paid a few obols a day, for years.
 // The totals outgrow an `i32`. Write the two functions at the bottom.
 //
+// Fun fact: the Parthenon has almost no straight lines. Its columns bulge
+// slightly and lean inward, so that from below it looks perfectly straight.
+//
 // Numbers: https://zena-lang.dev/reference/numbers/#integer-overflow
 import {suite, test} from 'zena:test';
 import {div} from 'zena:math';

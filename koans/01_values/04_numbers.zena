@@ -1,4 +1,7 @@
 // Zena counts out drachmas for the road.
+//
+// Fun fact: "drachma" means "a handful". The first obols were iron spits for
+// roasting meat, and six of them made a handful.
 // Numbers: https://zena-lang.dev/reference/numbers/
 import {suite, test} from 'zena:test';
 import {equal} from 'zena:assert';

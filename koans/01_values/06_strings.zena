@@ -1,4 +1,7 @@
 // Zena writes a postcard home.
+//
+// Fun fact: Athenians voted to exile a troublemaker by scratching his name on
+// a shard of pottery, an ostrakon. That's where "ostracism" comes from.
 // Strings: https://zena-lang.dev/reference/strings/
 import {suite, test} from 'zena:test';
 import {equal} from 'zena:assert';

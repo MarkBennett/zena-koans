@@ -1,8 +1,11 @@
 // Quest: provisions for the voyage.
 //
-// Zena buys supplies in the agora. Prices are in obols, and six obols make a
+// Zena buys supplies in the agora. Prices are in obols, six obols make a
 // drachma. Write the three functions at the bottom of this file, replacing
 // each `throw` with your code, until these koans pass.
+//
+// Fun fact: Greeks were buried with an obol to pay Charon, the ferryman who
+// rowed the dead across the river Styx.
 //
 // Numbers: https://zena-lang.dev/reference/numbers/
 // Strings: https://zena-lang.dev/reference/strings/

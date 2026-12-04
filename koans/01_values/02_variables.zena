@@ -1,4 +1,8 @@
-// Zena packs her bag in the Athenian agora.
+// Zena packs her bag in the Athenian agora, the marketplace where all of
+// Athens came to shop, argue and gossip.
+//
+// Fun fact: Socrates spent his days in the agora asking people questions until
+// they admitted they didn't know what they were talking about.
 // Variables: https://zena-lang.dev/reference/variables/
 import {suite, test} from 'zena:test';
 import {equal} from 'zena:assert';

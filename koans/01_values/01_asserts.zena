@@ -9,6 +9,10 @@
 // In these koans, Zena wanders that world too, meeting its legends. Her
 // journey starts in Athens, where Athena's owl checks her packing.
 //
+// Fun fact: the little owl's scientific name, Athene noctua, honours Athena,
+// and her owl was stamped on Athenian silver coins so famously that people
+// just called the coins "owls".
+//
 // Each koan is a test with a blank. Replace the blank with a value of the type
 // it names: `__bool()` becomes `true` or `false`, `__i32()` a whole number,
 // `__str()` a string. Save, and `zena test` shows the next koan.

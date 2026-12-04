@@ -4,7 +4,7 @@
 
 ## The path
 
-One folder per stage, numbered, with numbered files inside: `koans/01_values/04_numbers.zena`. Zena is a wandering guest, true to *xenia*, who meets well-known legends on the way. Keep to stories most developers know.
+One folder per stage, numbered, with numbered files inside: `koans/01_values/04_numbers.zena`. Zena is a wandering guest, true to *xenia*, who meets well-known legends on the way. Keep to stories most developers know. Each file's first comment sets the scene and gives one brief, true fun fact about its myth or history.
 
 | Stage | Covers | Where Zena is |
 | :-- | :-- | :-- |

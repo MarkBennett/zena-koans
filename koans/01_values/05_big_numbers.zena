@@ -1,4 +1,7 @@
 // The treasury of Athens holds more coins than an `i32` can count.
+//
+// Fun fact: Greeks counted big money in talents. A talent was 6,000 drachmas,
+// about 26 kg of silver.
 // Numbers: https://zena-lang.dev/reference/numbers/
 import {suite, test} from 'zena:test';
 import {equal} from 'zena:assert';

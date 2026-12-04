@@ -1,4 +1,7 @@
 // The owl only answers yes or no.
+//
+// Fun fact: "bringing owls to Athens" was the Greek way to say "carrying coals
+// to Newcastle": Athens had plenty of owls already, both birds and coins.
 // Booleans: https://zena-lang.dev/reference/booleans/
 import {suite, test} from 'zena:test';
 import {equal} from 'zena:assert';
