@@ -8,11 +8,13 @@ Zena's name comes from *xenia*, the ancient Greek custom of guest-friendship. In
 
 ## Get started
 
-1. Install Zena by following https://zena-lang.dev/guide/install, and check it worked:
+1. Install the latest Zena release by following https://zena-lang.dev/guide/install, and check it worked:
 
    ```sh
    zena --version
    ```
+
+   The koans are written for **Zena 0.0.2-preview.1**, the latest release. Use a release rather than a build of Zena's `main` branch: Zena is changing fast, and a koan that passes on a release can fail on newer code.
 
 2. Download the koans and run them:
 

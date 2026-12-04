@@ -36,7 +36,9 @@ A stage ends with a two-part quest, `NN_quest_name.zena` and `NN_quest_name_2.ze
 
 ## Checking it
 
-1. Probe each fact with the compiler before writing a koan about it.
+The koans target the latest Zena release, named in the README. Check everything with that release, never a build of Zena's `main`. When a new release ships, rerun the solved copy on it, fix what changed, and update the version in the README.
+
+1. Probe each fact with the release's compiler before writing a koan about it.
 2. Copy the repo outside it, replace every blank (outside comments) and every stub with an answer, and run `zena run koans/path_to_enlightenment.zena` there until it prints "journey continues". The answers stay out of this repo.
 3. Run `zena fmt -w` on each changed file, then `zena lint` on them.
 
@@ -47,7 +49,7 @@ The course stays editor-agnostic: no editor-specific tips.
 - A generic blank names its type: a bare `__()` crashes the compiler (`zir unsupported: method argument type @closure_impl…`).
 - `equal` is generic, so a big literal answer for an `i64` blank is read as an `i32` and doesn't compile: write `equal<i64>(…)`.
 - `true || false`, or `||` on `let` literals, types as `true | false`, which a `boolean` blank can't match: annotate the operands `: boolean`.
-- `/` on two `i32`s gives `f32` in this compiler, though the docs say `f64`: give the result a type, `let half: f64 = 7 / 2`.
+- `/` on two `i32`s gives `f32` in 0.0.2-preview.1, though the docs say `f64`: give the result a type, `let half: f64 = 7 / 2`.
 - `__LOCATION__` is `null` in the CLI, so a failure has no file and line; the koan's name is how the learner finds it.
 - `equal` on two arrays compares identity; ask about `contentEquals` or an element instead.
 - The compiler rejects a record field that a later spread replaces: `{x: 99, ...start}`.

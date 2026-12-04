@@ -24,6 +24,6 @@ A koan is done when the learner's own answer passes.
   - `Values not equal`: the answer has the right type but the wrong value. `equal` doesn't print either value, so reason from the code.
   - `… gave X, but should give Y`: a quest function returned the wrong value.
   - `file:line:col - Error: …`: the answer doesn't compile, often a value of the wrong type, such as `'3'` for an `i32`. Read the message with the learner; the compiler is usually right.
-- **Setup** follows the README. If `zena` isn't found, the install didn't reach the learner's `PATH`; https://zena-lang.dev/guide/install covers it.
+- **Setup** follows the README. If `zena` isn't found, the install didn't reach the learner's `PATH`; https://zena-lang.dev/guide/install covers it. The koans target the release the README names: if `zena --version` reports another version, or a development build, have the learner install that release before trusting a failure.
 - **Zena is a preview** (0.0.x). When the docs and the compiler disagree, the compiler wins. The standard library's sources are in `~/.cache/zena/stdlib/<version>/`.
 - **A koan that seems wrong:** help the learner report it at https://tangled.org/markbennett.ca/zena-koans/issues.
