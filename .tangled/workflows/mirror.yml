@@ -1,0 +1,35 @@
+# Mirrors every branch and tag to https://github.com/MarkBennett/zena-koans,
+# deleting any that are gone from Tangled. Runs on every push, nightly (to
+# catch deletions), and by hand. Needs the secret GITHUB_MIRROR_KEY: the
+# private half of a write-enabled deploy key on that GitHub repo.
+when:
+  - event: push
+    branch: "**"
+    tag: "**"
+  - event: schedule
+    schedule:
+      - cron: "H 3 * * *"
+  - event: manual
+
+engine: microvm
+image: nixos
+
+dependencies:
+  - git
+  - openssh
+
+clone:
+  skip: true
+
+steps:
+  - name: Mirror to GitHub
+    command: |
+      mkdir -p ~/.ssh
+      printf '%s\n' "$GITHUB_MIRROR_KEY" > ~/.ssh/github
+      chmod 600 ~/.ssh/github
+      echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > ~/.ssh/known_hosts
+      git clone --mirror https://tangled.org/markbennett.ca/zena-koans mirror.git
+      cd mirror.git
+      GIT_SSH_COMMAND="ssh -i ~/.ssh/github -o IdentitiesOnly=yes" \
+        git push --force --prune git@github.com:MarkBennett/zena-koans.git \
+        "refs/heads/*:refs/heads/*" "refs/tags/*:refs/tags/*"
