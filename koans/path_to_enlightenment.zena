@@ -1,14 +1,25 @@
-// Runs every koan in order and stops at the first one still to do.
+// Runs the koans in order and stops at the first one still to do.
 // Add each new koan file to `path`, in the order it should be learned.
 import {exit} from 'zena:cli';
-import {koans as asserts} from './about_asserts.zena';
-import {koans as numbers} from './about_numbers.zena';
-import {koans as controlFlow} from './about_control_flow.zena';
-import {koans as arrays} from './about_arrays.zena';
-import {koans as strings} from './about_strings.zena';
-import {koans as records} from './about_records.zena';
+import {koans as asserts} from './01_values/01_asserts.zena';
+import {koans as variables} from './01_values/02_variables.zena';
+import {koans as booleans} from './01_values/03_booleans.zena';
+import {koans as numbers} from './01_values/04_numbers.zena';
+import {koans as bigNumbers} from './01_values/05_big_numbers.zena';
+import {koans as strings} from './01_values/06_strings.zena';
+import {koans as provisions} from './01_values/07_quest_provisions.zena';
+import {koans as provisions2} from './01_values/08_quest_provisions_2.zena';
 
-let path = [asserts, numbers, controlFlow, arrays, strings, records];
+let path = [
+  asserts,
+  variables,
+  booleans,
+  numbers,
+  bigNumbers,
+  strings,
+  provisions,
+  provisions2
+];
 
 function firstLine(text: String) {
   return text.split('\n')[0];
@@ -19,6 +30,12 @@ export async function main(): Future<void> {
   var total = 0;
   var next: String | null = null;
   for (let suite in path) {
+    // Later files only count: their koans may call code the learner is
+    // still writing, which can loop forever or crash.
+    if (next != null) {
+      total += suite.tests.length;
+      continue;
+    }
     let result = await suite.run();
     for (let koan in result.tests) {
       total += 1;
@@ -32,9 +49,9 @@ export async function main(): Future<void> {
     }
   }
   if (next != null) {
-    console.log(`The next koan, ${next}`);
-    console.log(`Meditate on it. ${passed} of ${total} koans done.`);
+    console.log(`Zena's next koan: koans/${next}`);
+    console.log(`${passed} of ${total} koans done. Meditate on it, then save.`);
     exit(1);
   }
-  console.log(`All ${total} koans done. Enlightenment!`);
+  console.log(`All ${total} koans done. Zena's journey continues…`);
 }

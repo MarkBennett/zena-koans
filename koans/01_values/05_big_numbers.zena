@@ -1,0 +1,49 @@
+// The treasury of Athens holds more coins than an `i32` can count.
+// Numbers: https://zena-lang.dev/reference/numbers/
+import {suite, test} from 'zena:test';
+import {equal} from 'zena:assert';
+import {__i32, __i64} from '../blank.zena';
+
+export let koans = suite(
+  '01_values/05_big_numbers.zena',
+  () => {
+    // Why: an `i32` holds -2,147,483,648 to 2,147,483,647, and going past the end
+    // wraps around rather than stopping the program, as C# does by default.
+    // JavaScript would lose precision instead, and Python would grow the number.
+    // Zena keeps WebAssembly's fast native integers, so watch for big sums.
+    test(
+      'an `i32` wraps around when it overflows',
+      () => {
+        let most = 2147483647;
+        equal(most + 1, __i32());
+      }
+    );
+
+    // Why: `let coins = 5000000000` doesn't compile: Zena won't guess you meant
+    // a bigger type, so you say so.
+    test(
+      'an `i64` holds bigger numbers, and `_` keeps them readable',
+      () => {
+        let coins: i64 = 5_000_000_000;
+        equal<i64>(coins * 2, __i64());
+      }
+    );
+
+    test(
+      'adding an `i32` to an `i64` gives an `i64`',
+      () => {
+        let coins: i64 = 5_000_000_000;
+        let more = 7;
+        equal<i64>(coins + more, __i64());
+      }
+    );
+
+    test(
+      '`as i64` widens an `i32` before it can overflow',
+      () => {
+        let most = 2147483647;
+        equal<i64>((most as i64) + 1, __i64());
+      }
+    );
+  }
+);

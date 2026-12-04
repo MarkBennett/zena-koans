@@ -1,0 +1,59 @@
+// Zena counts out drachmas for the road.
+// Numbers: https://zena-lang.dev/reference/numbers/
+import {suite, test} from 'zena:test';
+import {equal} from 'zena:assert';
+import {div} from 'zena:math';
+import {__bool, __f64, __i32} from '../blank.zena';
+
+export let koans = suite(
+  '01_values/04_numbers.zena',
+  () => {
+    test(
+      'a whole number is an `i32`, and `*` comes before `+`',
+      () => {
+        equal(17 + 5 * 2, __i32());
+      }
+    );
+
+    // Why: in C#, Java and C, `7 / 2` is 3, a classic source of bugs. Zena's `/`
+    // never quietly drops the fraction.
+    test(
+      '`/` always gives a float, even for two whole numbers',
+      () => {
+        let half: f64 = 7 / 2;
+        equal(half, __f64());
+      }
+    );
+
+    test(
+      '`div` from zena:math divides whole numbers',
+      () => {
+        equal(div(7, 2), __i32());
+      }
+    );
+
+    // Why: `div` maps straight onto WebAssembly's integer division, which
+    // truncates like C#, Java and JavaScript's Math.trunc. Python's `//` rounds
+    // down instead, so it gives -4 here.
+    test(
+      '`div` rounds toward zero, not down',
+      () => {
+        equal(div(-7, 2), __i32());
+      }
+    );
+
+    test(
+      '`%` gives the remainder, with the sign of the left side',
+      () => {
+        equal(-7 % 3, __i32());
+      }
+    );
+
+    test(
+      'floats are only close: 0.1 + 0.2 is not exactly 0.3',
+      () => {
+        equal(0.1 + 0.2 == 0.3, __bool());
+      }
+    );
+  }
+);

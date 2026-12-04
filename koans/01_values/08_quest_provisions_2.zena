@@ -1,0 +1,54 @@
+// Quest, part two: the Parthenon's payroll.
+//
+// Before she sails, Zena helps the treasurers of Athens. Building the
+// Parthenon took thousands of workers, each paid a few obols a day, for years.
+// The totals outgrow an `i32`. Write the two functions at the bottom.
+//
+// Numbers: https://zena-lang.dev/reference/numbers/#integer-overflow
+import {suite, test} from 'zena:test';
+import {div} from 'zena:math';
+import {gives} from '../gives.zena';
+
+export let koans = suite(
+  '01_values/08_quest_provisions_2.zena',
+  () => {
+    test(
+      '10 workers, 30 days, 6 obols a day',
+      () => {
+        gives('payroll(10, 30, 6)', payroll(10, 30, 6), 1800);
+      }
+    );
+
+    test(
+      '50,000 workers, 365 days, 200 obols a day: more than an i32 holds',
+      () => {
+        gives(
+          'payroll(50000, 365, 200)',
+          payroll(50000, 365, 200),
+          3_650_000_000
+        );
+      }
+    );
+
+    test(
+      'the payroll in whole drachmas',
+      () => {
+        gives(
+          'payrollDrachmas(50000, 365, 200)',
+          payrollDrachmas(50000, 365, 200),
+          608_333_333
+        );
+      }
+    );
+  }
+);
+
+/** The obols paid to `workers` people over `days` days, at `rate` obols a day each. */
+function payroll(workers: i32, days: i32, rate: i32): i64 {
+  throw new Error('write payroll at the bottom of this file');
+}
+
+/** The same payroll, in whole drachmas. */
+function payrollDrachmas(workers: i32, days: i32, rate: i32): i64 {
+  throw new Error('write payrollDrachmas at the bottom of this file');
+}

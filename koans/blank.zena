@@ -1,7 +1,31 @@
-/**
- * A blank in a koan. Replace `__<T>()` with a value of type `T` that makes
- * the koan pass: `__<i32>()` might become `3`.
- */
+// The blanks you replace with answers. Each says the type of value that goes
+// there: replace `__i32()` with a whole number such as `3`.
+
+export function __i32(): i32 {
+  throw new Error('fill in the blank');
+}
+
+export function __i64(): i64 {
+  throw new Error('fill in the blank');
+}
+
+export function __f32(): f32 {
+  throw new Error('fill in the blank');
+}
+
+export function __f64(): f64 {
+  throw new Error('fill in the blank');
+}
+
+export function __bool(): boolean {
+  throw new Error('fill in the blank');
+}
+
+export function __str(): String {
+  throw new Error('fill in the blank');
+}
+
+/** Any other type, such as a record or a function: `__<(n: i32) => i32>()`. */
 export function __<T>(): T {
   throw new Error('fill in the blank');
 }

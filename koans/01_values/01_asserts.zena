@@ -1,0 +1,53 @@
+// Stage 1, Values: Zena sets out from Athens.
+//
+// Zena's name comes from xenia (ξενία), the ancient Greek custom of
+// guest-friendship: hosts shelter travellers, and guests honour their hosts.
+// Zena is a guest language. Its programs run as WebAssembly inside a host, such
+// as a browser or a server, and it's built to be a good guest there. (It's also
+// a nod to Xena, TV's warrior princess, who wandered the ancient world.)
+//
+// In these koans, Zena wanders that world too, meeting its legends. Her
+// journey starts in Athens, where Athena's owl checks her packing.
+//
+// Each koan is a test with a blank. Replace the blank with a value of the type
+// it names: `__bool()` becomes `true` or `false`, `__i32()` a whole number,
+// `__str()` a string. Save, and `zena test` shows the next koan.
+//
+// Testing: https://zena-lang.dev/guide/testing/
+// The name: https://zena-lang.dev/blog/2026/09/whats-in-a-name/
+import {suite, test} from 'zena:test';
+import {equal, isFalse, isTrue} from 'zena:assert';
+import {__bool, __i32, __str} from '../blank.zena';
+
+export let koans = suite(
+  '01_values/01_asserts.zena',
+  () => {
+    test(
+      'the owl asks: is it true?',
+      () => {
+        isTrue(__bool());
+      }
+    );
+
+    test(
+      'the owl asks: is it false?',
+      () => {
+        isFalse(__bool());
+      }
+    );
+
+    test(
+      '`equal` compares what you got with what you expect',
+      () => {
+        equal(1 + 1, __i32());
+      }
+    );
+
+    test(
+      'a string is text in quotes',
+      () => {
+        equal('Ze' + 'na', __str());
+      }
+    );
+  }
+);

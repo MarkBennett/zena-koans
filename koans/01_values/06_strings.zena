@@ -1,0 +1,61 @@
+// Zena writes a postcard home.
+// Strings: https://zena-lang.dev/reference/strings/
+import {suite, test} from 'zena:test';
+import {equal} from 'zena:assert';
+import {__bool, __i32, __str} from '../blank.zena';
+
+export let koans = suite(
+  '01_values/06_strings.zena',
+  () => {
+    test(
+      'a template literal fills in `${…}`',
+      () => {
+        let days = 3;
+        equal(`Athens: ${days} days, ${days * 2} olives`, __str());
+      }
+    );
+
+    test(
+      '`==` compares the text',
+      () => {
+        let name = 'Ze' + 'na';
+        equal(name == 'Zena', __bool());
+      }
+    );
+
+    // Why: `===` asks whether two strings are the same object in memory, which
+    // equal text built in different places isn't. In JavaScript `===` compares
+    // text; in Zena, use `==` for text, like C#.
+    test(
+      '`===` asks a different question',
+      () => {
+        let name = 'Ze' + 'na';
+        equal(name === 'Zena', __bool());
+      }
+    );
+
+    test(
+      '`length` counts the characters of plain English',
+      () => {
+        equal('Zena'.length, __i32());
+      }
+    );
+
+    // Why: Zena's strings are UTF-8, as the web and WebAssembly mostly are, and
+    // `length` counts bytes. Each Greek letter takes two. That's also why `s[0]`
+    // doesn't compile: an index could cut a letter in half.
+    test(
+      '`length` counts bytes, not letters',
+      () => {
+        equal('ξενία'.length, __i32());
+      }
+    );
+
+    test(
+      'strings have methods',
+      () => {
+        equal('athens'.toUpperCase(), __str());
+      }
+    );
+  }
+);

@@ -1,0 +1,53 @@
+// Zena packs her bag in the Athenian agora.
+// Variables: https://zena-lang.dev/reference/variables/
+import {suite, test} from 'zena:test';
+import {equal} from 'zena:assert';
+import {__i32, __str} from '../blank.zena';
+
+export let koans = suite(
+  '01_values/02_variables.zena',
+  () => {
+    // Why: `let` can't be reassigned (`olives = 5` doesn't compile), and Zena has
+    // no `const`: what's `const` in JavaScript is plain `let` here. The short
+    // word goes to the binding you should reach for first.
+    test(
+      '`let` names a value that stays put',
+      () => {
+        let olives = 12;
+        equal(olives * 2, __i32());
+      }
+    );
+
+    test(
+      '`var` names a value that can change',
+      () => {
+        var drachmas = 10;
+        drachmas = drachmas - 3;
+        equal(drachmas, __i32());
+      }
+    );
+
+    // Why: there's no `++` or `--`. `+= 1` says the same thing, and nobody has to
+    // remember whether `x++` gives the old value or the new one.
+    test(
+      'compound assignment updates a `var` in place',
+      () => {
+        var figs = 5;
+        figs += 1;
+        figs *= 2;
+        equal(figs, __i32());
+      }
+    );
+
+    test(
+      'a block can have its own variable with the same name',
+      () => {
+        let owl = 'awake';
+        {
+          let owl = 'asleep';
+        }
+        equal(owl, __str());
+      }
+    );
+  }
+);

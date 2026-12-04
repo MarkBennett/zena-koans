@@ -1,10 +1,14 @@
 # Zena Koans
 
-Learn [Zena](https://zena-lang.dev) one small step at a time. Each koan is a tiny test with a blank in it. You fill in the blank, save, and the next koan appears. You don't need to have programmed before.
+Learn [Zena](https://zena-lang.dev) by fixing small failing tests. Each koan is a test with a blank in it: fill in the blank, save, and the next koan appears. Every few lessons, a quest asks you to write a few functions of your own. By the end you'll know enough Zena for a typical [Advent of Code](https://adventofcode.com).
+
+The koans are written for programmers who already know a language such as JavaScript, TypeScript, Python or C#. Where Zena does something differently, a `Why:` comment explains the reason.
+
+Zena's name comes from *xenia*, the ancient Greek custom of guest-friendship. In the koans, Zena is a wandering guest who travels the ancient world and meets its legends, starting in Athens.
 
 ## Get started
 
-1. Install Zena by following https://zena-lang.dev/guide/install. Check it worked:
+1. Install Zena by following https://zena-lang.dev/guide/install, and check it worked:
 
    ```sh
    zena --version
@@ -18,38 +22,43 @@ Learn [Zena](https://zena-lang.dev) one small step at a time. Each koan is a tin
    zena test --watch
    ```
 
-   `--watch` keeps it running: each time you save a file, it checks your answers again. Press Ctrl+C to stop.
+   `--watch` checks your answers again each time you save. Press Ctrl+C to stop.
 
 ## Solving a koan
 
 `zena test` shows the next koan to solve:
 
 ```
-The next koan, about_asserts.zena > isTrue passes when given true
+Zena's next koan: koans/01_values/01_asserts.zena > the owl asks: is it true?
   fill in the blank
-Meditate on it. 0 of 42 koans done.
+0 of 36 koans done. Meditate on it, then save.
 ```
 
-Open the file it names, `koans/about_asserts.zena`, and find the koan by its name. You'll see a blank:
+Open the file it names and find the koan by its name. Each blank says the type of value that goes there:
 
-```zena
-isTrue(__<boolean>());
+| Blank | Replace it with |
+| :-- | :-- |
+| `__i32()`, `__i64()` | a whole number, such as `3` |
+| `__f32()`, `__f64()` | a number with a fraction, such as `3.5` |
+| `__bool()` | `true` or `false` |
+| `__str()` | a string, such as `'Zena'` |
+| `__<T>()` | a value of type `T`, such as a record or a function |
+
+Replace the whole blank, including the `()`, and save. Wrong answers are fine: they're how koans teach. If you're stuck, the top of each file links to the Zena docs that explain it.
+
+## Quests
+
+Each stage ends with a quest in two parts, like an Advent of Code puzzle. Its koans come first; below them are the functions to write, each with a comment saying what it should do and a `throw` in place of the code. Replace the `throw` with your own code. When a function gives the wrong answer, the koan says what it gave:
+
+```
+Zena's next koan: koans/01_values/08_quest_provisions_2.zena > 50,000 workers, 365 days, 200 obols a day: more than an i32 holds
+  payroll(50000, 365, 200) gave -644967296, but should give 3650000000
 ```
 
-`__<boolean>()` is the blank. The word inside `<…>` is the kind of value that goes there: `boolean` is `true` or `false`, `i32` is a whole number, `String` is text in quotes. Replace the whole blank with your answer and save:
+## Your editor
 
-```zena
-isTrue(true);
-```
-
-If you're stuck, the top of each koan file links to the page of the Zena docs that explains it. Wrong answers are fine: they're how koans teach.
-
-The koans in `about_numbers.zena` onwards ask about the code in `src/fuel.zena`. Read it as you go.
-
-## An editor that knows Zena
-
-Any text editor works. One that runs Zena's language server shows mistakes as you type and suggests what comes next: see https://zena-lang.dev/reference/language-server/.
+Any editor works. One that runs Zena's language server shows mistakes as you type: see https://zena-lang.dev/reference/language-server/.
 
 ## Thanks
 
-The idea comes from [Ruby Koans](https://github.com/edgecase/ruby_koans) by Jim Weirich and Joe O'Brien. The fuel puzzle comes from [Advent of Code 2019, day 1](https://adventofcode.com/2019/day/1).
+The idea comes from [Ruby Koans](https://github.com/edgecase/ruby_koans) by Jim Weirich and Joe O'Brien. Want to add a koan? See [CONTRIBUTING.md](CONTRIBUTING.md).

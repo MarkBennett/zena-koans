@@ -1,0 +1,59 @@
+// Quest: provisions for the voyage.
+//
+// Zena buys supplies in the agora. Prices are in obols, and six obols make a
+// drachma. Write the three functions at the bottom of this file, replacing
+// each `throw` with your code, until these koans pass.
+//
+// Numbers: https://zena-lang.dev/reference/numbers/
+// Strings: https://zena-lang.dev/reference/strings/
+import {suite, test} from 'zena:test';
+import {div} from 'zena:math';
+import {gives} from '../gives.zena';
+
+export let koans = suite(
+  '01_values/07_quest_provisions.zena',
+  () => {
+    test(
+      '20 obols make 3 whole drachmas',
+      () => {
+        gives('drachmas(20)', drachmas(20), 3);
+      }
+    );
+
+    test(
+      '20 obols leave 2 obols over',
+      () => {
+        gives('leftover(20)', leftover(20), 2);
+      }
+    );
+
+    test(
+      'a price reads in drachmas and obols',
+      () => {
+        gives('price(20)', price(20), '3 drachmas and 2 obols');
+      }
+    );
+
+    test(
+      'a price of 75 obols',
+      () => {
+        gives('price(75)', price(75), '12 drachmas and 3 obols');
+      }
+    );
+  }
+);
+
+/** The whole drachmas in a number of obols. */
+function drachmas(obols: i32): i32 {
+  throw new Error('write drachmas at the bottom of this file');
+}
+
+/** The obols left over after making whole drachmas. */
+function leftover(obols: i32): i32 {
+  throw new Error('write leftover at the bottom of this file');
+}
+
+/** A price such as '3 drachmas and 2 obols'. */
+function price(obols: i32): String {
+  throw new Error('write price at the bottom of this file');
+}

@@ -1,0 +1,55 @@
+// The owl only answers yes or no.
+// Booleans: https://zena-lang.dev/reference/booleans/
+import {suite, test} from 'zena:test';
+import {equal} from 'zena:assert';
+import {__bool} from '../blank.zena';
+
+export let koans = suite(
+  '01_values/03_booleans.zena',
+  () => {
+    test(
+      '`!` turns yes into no',
+      () => {
+        equal(!true, __bool());
+      }
+    );
+
+    test(
+      '`&&` needs both to be true',
+      () => {
+        let hasMap: boolean = true;
+        let hasBoat: boolean = false;
+        equal(hasMap && hasBoat, __bool());
+      }
+    );
+
+    test(
+      '`||` needs either to be true',
+      () => {
+        let hasMap: boolean = true;
+        let hasBoat: boolean = false;
+        equal(hasMap || hasBoat, __bool());
+      }
+    );
+
+    test(
+      'comparing two numbers gives a boolean',
+      () => {
+        let owls = 3;
+        equal(owls >= 3, __bool());
+      }
+    );
+
+    // Why: Zena has no truthy or falsy values. `if (olives)` doesn't compile,
+    // where JavaScript and Python would treat 0, '' and [] as false. Asking the
+    // question out loud means a 0 that's a real answer is never mistaken for
+    // "missing".
+    test(
+      'a number is not a yes or no: ask the question you mean',
+      () => {
+        let olives = 0;
+        equal(olives != 0, __bool());
+      }
+    );
+  }
+);

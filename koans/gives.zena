@@ -1,0 +1,27 @@
+// Checks for the functions you write in a quest, which say what your function
+// gave when it's wrong.
+import {equal} from 'zena:assert';
+
+export function gives(call: String, actual: i32, expected: i32): void {
+  equal(
+    actual,
+    expected,
+    `${call} gave ${actual}, but should give ${expected}`
+  );
+}
+
+export function gives(call: String, actual: i64, expected: i64): void {
+  equal(
+    actual,
+    expected,
+    `${call} gave ${actual}, but should give ${expected}`
+  );
+}
+
+export function gives(call: String, actual: String, expected: String): void {
+  equal(
+    actual,
+    expected,
+    `${call} gave '${actual}', but should give '${expected}'`
+  );
+}
