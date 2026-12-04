@@ -1,5 +1,15 @@
 # Zena Koans
 
+```
+   ,_,   ╭──────────────────────────────────────────╮
+  (O,O) ─┤ Join the journey! Zena is setting out    │
+  (   )  │ from Athens to meet the legends of the   │
+  -"-"-  │ ancient world, and you're invited. Fill  │
+         │ in a blank, and I'll show you the way.   │
+         ╰──────────────────────────────────────────╯
+  Athena's owl
+```
+
 Learn [Zena](https://zena-lang.dev) by fixing small failing tests. Each koan is a test with a blank in it: fill in the blank, save, and the next koan appears. Every few lessons, a quest asks you to write a few functions of your own. By the end you'll know enough Zena for a typical [Advent of Code](https://adventofcode.com).
 
 The koans are written for programmers who already know a language such as JavaScript, TypeScript, Python or C#. Where Zena does something differently, a `Why:` comment explains the reason.
