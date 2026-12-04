@@ -8,6 +8,9 @@ import {equal} from 'zena:assert';
 import {div} from 'zena:math';
 import {__bool, __f64, __i32} from '../blank.zena';
 
+/** What Athena's owl says while you work on this file. */
+export let says = `Count out your drachmas for the road. Division holds a surprise or two.`;
+
 export let koans = suite(
   '01_values/04_numbers.zena',
   () => {

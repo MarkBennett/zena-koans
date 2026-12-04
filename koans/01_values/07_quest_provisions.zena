@@ -13,6 +13,9 @@ import {suite, test} from 'zena:test';
 import {div} from 'zena:math';
 import {gives} from '../gives.zena';
 
+/** What Athena's owl says while you work on this file. */
+export let says = `Your first quest: buy provisions in the agora. Write the three functions at the bottom of the file.`;
+
 export let koans = suite(
   '01_values/07_quest_provisions.zena',
   () => {

@@ -7,6 +7,9 @@ import {suite, test} from 'zena:test';
 import {equal} from 'zena:assert';
 import {__bool, __i32, __str} from '../blank.zena';
 
+/** What Athena's owl says while you work on this file. */
+export let says = `Write a postcard home before you go. Mind what length counts.`;
+
 export let koans = suite(
   '01_values/06_strings.zena',
   () => {

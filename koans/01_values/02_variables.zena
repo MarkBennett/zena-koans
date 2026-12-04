@@ -8,6 +8,9 @@ import {suite, test} from 'zena:test';
 import {equal} from 'zena:assert';
 import {__i32, __str} from '../blank.zena';
 
+/** What Athena's owl says while you work on this file. */
+export let says = `Now pack your bag in the agora. Some names stay put, and some can change.`;
+
 export let koans = suite(
   '01_values/02_variables.zena',
   () => {

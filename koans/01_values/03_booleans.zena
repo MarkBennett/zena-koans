@@ -7,6 +7,9 @@ import {suite, test} from 'zena:test';
 import {equal} from 'zena:assert';
 import {__bool} from '../blank.zena';
 
+/** What Athena's owl says while you work on this file. */
+export let says = `I only ever answer yes or no. Show me how Zena asks a question.`;
+
 export let koans = suite(
   '01_values/03_booleans.zena',
   () => {

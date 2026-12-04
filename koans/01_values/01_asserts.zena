@@ -15,13 +15,17 @@
 //
 // Each koan is a test with a blank. Replace the blank with a value of the type
 // it names: `__bool()` becomes `true` or `false`, `__i32()` a whole number,
-// `__str()` a string. Save, and `zena test` shows the next koan.
+// `__str()` a string. Leave `zena test --watch --verbose` running: each time
+// you save, the owl shows the next koan.
 //
 // Testing: https://zena-lang.dev/guide/testing/
 // The name: https://zena-lang.dev/blog/2026/09/whats-in-a-name/
 import {suite, test} from 'zena:test';
 import {equal, isFalse, isTrue} from 'zena:assert';
 import {__bool, __i32, __str} from '../blank.zena';
+
+/** What Athena's owl says while you work on this file. */
+export let says = `Welcome to Athens, Zena! Before you set out, I'll test what you know. Each koan is a test with a blank: fill it in so the test passes.`;
 
 export let koans = suite(
   '01_values/01_asserts.zena',

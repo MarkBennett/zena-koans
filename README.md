@@ -21,20 +21,33 @@ Zena's name comes from *xenia*, the ancient Greek custom of guest-friendship. In
    ```sh
    git clone https://tangled.org/markbennett.ca/zena-koans
    cd zena-koans
-   zena test --watch
+   zena test --watch --verbose
    ```
 
-   `--watch` checks your answers again each time you save. Press Ctrl+C to stop.
+   Leave it running: `--watch` checks your answers again each time you save, and `--verbose` shows the screen even once everything passes. Press Ctrl+C to stop.
 
 ## Solving a koan
 
-`zena test` shows the next koan to solve:
+Zena meets a guide on each stage of her journey, starting with Athena's owl. The guide says what you're learning, and the koan to solve is just below:
 
 ```
-Zena's next koan: koans/01_values/01_asserts.zena > the owl asks: is it true?
-  fill in the blank
-0 of 36 koans done. Meditate on it, then save.
+   ,_,   ╭──────────────────────────────────────────╮
+  (O,O) ─┤ Welcome to Athens, Zena! Before you set  │
+  (   )  │ out, I'll test what you know. Each koan  │
+  -"-"-  │ is a test with a blank: fill it in so    │
+         │ the test passes.                         │
+         ╰──────────────────────────────────────────╯
+  Athena's owl
+
+  koans/01_values/01_asserts.zena
+  › the owl asks: is it true?
+    fill in the blank
+
+  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0 of 36 koans done
+  Meditate on it, then save.
 ```
+
+Set `NO_COLOR=1` to turn off colours and clearing the screen.
 
 Open the file it names and find the koan by its name. Each blank says the type of value that goes there:
 

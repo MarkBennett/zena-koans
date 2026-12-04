@@ -6,7 +6,7 @@ To add or change koans instead, read `CONTRIBUTING.md`.
 
 ## Each koan
 
-1. Run `zena test`. It names the next koan and its file; find the koan there by its name.
+1. Run `NO_COLOR=1 zena test --verbose` (`NO_COLOR` leaves out the colour codes). It names the next koan and its file; find the koan there by its name.
 2. Read the koan, its `Why:` comment if it has one, and for a quest the learner's functions at the bottom of the file.
 3. Give the smallest hint the learner asks for, one at a time:
    1. the docs page linked at the top of the koan's file;

@@ -7,6 +7,9 @@ import {suite, test} from 'zena:test';
 import {equal} from 'zena:assert';
 import {__i32, __i64} from '../blank.zena';
 
+/** What Athena's owl says while you work on this file. */
+export let says = `The treasury holds more silver than an i32 can count. Time to meet i64.`;
+
 export let koans = suite(
   '01_values/05_big_numbers.zena',
   () => {

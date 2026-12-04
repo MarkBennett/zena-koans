@@ -1,24 +1,76 @@
-// Runs the koans in order and stops at the first one still to do.
-// Add each new koan file to `path`, in the order it should be learned.
+// Runs the koans in order and stops at the first one still to do, with the
+// stage's guide saying what comes next. Add each new koan file to its stage's
+// `lessons`, in the order it should be learned, and each new stage to `path`.
 import {exit} from 'zena:cli';
-import {koans as asserts} from './01_values/01_asserts.zena';
-import {koans as variables} from './01_values/02_variables.zena';
-import {koans as booleans} from './01_values/03_booleans.zena';
-import {koans as numbers} from './01_values/04_numbers.zena';
-import {koans as bigNumbers} from './01_values/05_big_numbers.zena';
-import {koans as strings} from './01_values/06_strings.zena';
-import {koans as provisions} from './01_values/07_quest_provisions.zena';
-import {koans as provisions2} from './01_values/08_quest_provisions_2.zena';
+import {Suite} from 'zena:test';
+import {
+  Guide,
+  bold,
+  clearScreen,
+  dim,
+  progress,
+  red,
+  speak,
+} from './guide.zena';
+import {owl} from './01_values/guide.zena';
+import {
+  koans as asserts,
+  says as assertsSays,
+} from './01_values/01_asserts.zena';
+import {
+  koans as variables,
+  says as variablesSays,
+} from './01_values/02_variables.zena';
+import {
+  koans as booleans,
+  says as booleansSays,
+} from './01_values/03_booleans.zena';
+import {
+  koans as numbers,
+  says as numbersSays,
+} from './01_values/04_numbers.zena';
+import {
+  koans as bigNumbers,
+  says as bigNumbersSays,
+} from './01_values/05_big_numbers.zena';
+import {
+  koans as strings,
+  says as stringsSays,
+} from './01_values/06_strings.zena';
+import {
+  koans as provisions,
+  says as provisionsSays,
+} from './01_values/07_quest_provisions.zena';
+import {
+  koans as provisions2,
+  says as provisions2Says,
+} from './01_values/08_quest_provisions_2.zena';
 
-let path = [
-  asserts,
-  variables,
-  booleans,
-  numbers,
-  bigNumbers,
-  strings,
-  provisions,
-  provisions2
+type Lesson = {koans: Suite, says: String};
+type Stage = {guide: Guide, lessons: FixedArray<Lesson>};
+
+let path: FixedArray<Stage> = [
+  {
+    guide: owl,
+    lessons: [
+      { koans: asserts, says: assertsSays },
+      { koans: variables, says: variablesSays },
+      { koans: booleans, says: booleansSays },
+      { koans: numbers, says: numbersSays },
+      { koans: bigNumbers, says: bigNumbersSays },
+      { koans: strings, says: stringsSays },
+      { koans: provisions, says: provisionsSays },
+      { koans: provisions2, says: provisions2Says }
+    ]
+  }
+];
+
+let praise = [
+  'Well done!',
+  'Wisely answered.',
+  'Just so.',
+  'Good.',
+  'Excellent!'
 ];
 
 function firstLine(text: String) {
@@ -28,30 +80,53 @@ function firstLine(text: String) {
 export async function main(): Future<void> {
   var passed = 0;
   var total = 0;
-  var next: String | null = null;
-  for (let suite in path) {
-    // Later files only count: their koans may call code the learner is
-    // still writing, which can loop forever or crash.
-    if (next != null) {
-      total += suite.tests.length;
-      continue;
-    }
-    let result = await suite.run();
-    for (let koan in result.tests) {
-      total += 1;
-      if (koan.passed) {
-        if (next == null) {
-          passed += 1;
+  var found = false;
+  var guide = path[0].guide;
+  var words = '';
+  var next = '';
+  for (let stage in path) {
+    for (let lesson in stage.lessons) {
+      // Later files only count: their koans may call code the learner is
+      // still writing, which can loop forever or crash.
+      if (found) {
+        total += lesson.koans.tests.length;
+        continue;
+      }
+      guide = stage.guide;
+      let result = await lesson.koans.run();
+      for (let koan in result.tests) {
+        total += 1;
+        if (found) {
+          continue;
         }
-      } else if (next == null) {
-        next = `${suite.name} > ${koan.name}\n  ${firstLine(koan.error ?? '')}`;
+        if (koan.passed) {
+          passed += 1;
+        } else {
+          found = true;
+          words = lesson.says;
+          if (passed > 0) {
+            words = `${praise[passed % praise.length]} ${words}`;
+          }
+          let file = dim(`koans/${lesson.koans.name}`);
+          let error = red(firstLine(koan.error ?? ''));
+          next = `  ${file}\n  › ${bold(koan.name)}\n    ${error}`;
+        }
       }
     }
   }
-  if (next != null) {
-    console.log(`Zena's next koan: koans/${next}`);
-    console.log(`${passed} of ${total} koans done. Meditate on it, then save.`);
+  console.log(clearScreen());
+  if (found) {
+    console.log(speak(guide, words));
+    console.log('');
+    console.log(next);
+    console.log('');
+    let count = bold(`${passed} of ${total}`);
+    console.log(`  ${progress(passed, total)}  ${count} koans done`);
+    console.log('  Meditate on it, then save.');
     exit(1);
   }
-  console.log(`All ${total} koans done. Zena's journey continues…`);
+  console.log(speak(guide, guide.farewell));
+  console.log('');
+  let count = bold(`All ${total}`);
+  console.log(`  ${progress(total, total)}  ${count} koans done`);
 }

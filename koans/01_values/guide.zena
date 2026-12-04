@@ -1,0 +1,8 @@
+// Athena's owl, Zena's guide through Athens.
+import {Guide} from '../guide.zena';
+
+export let owl: Guide = {
+  name: `Athena's owl`,
+  art: [' ,_,', '(O,O)', '(   )', '-"-"-'],
+  farewell: `You know Athens now, Zena, and your bag is packed. Your ship is waiting in the harbour. The journey continues...`
+};

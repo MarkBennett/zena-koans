@@ -12,6 +12,9 @@ import {suite, test} from 'zena:test';
 import {div} from 'zena:math';
 import {gives} from '../gives.zena';
 
+/** What Athena's owl says while you work on this file. */
+export let says = `Part two: help the treasurers pay the Parthenon's builders. The totals outgrow an i32.`;
+
 export let koans = suite(
   '01_values/08_quest_provisions_2.zena',
   () => {

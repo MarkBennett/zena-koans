@@ -1,0 +1,142 @@
+// Draws the guide Zena meets on each stage, with a speech balloon.
+// Learners never need to read this file.
+import {getEnv} from 'zena:cli';
+import {div} from 'zena:math';
+
+/** A character Zena meets: their picture, and what they say at the end. */
+export type Guide = {name: String, art: FixedArray<String>, farewell: String};
+
+// The escape character, typed raw: Zena strings have no `\x1b` escape.
+let esc = '';
+let colors = getEnv('NO_COLOR') == null;
+
+function paint(code: String, text: String) {
+  if (!colors) {
+    return text;
+  }
+  return `${esc}[${code}m${text}${esc}[0m`;
+}
+
+export function bold(text: String) {
+  return paint('1', text);
+}
+
+export function dim(text: String) {
+  return paint('2', text);
+}
+
+export function red(text: String) {
+  return paint('31', text);
+}
+
+export function green(text: String) {
+  return paint('32', text);
+}
+
+function yellow(text: String) {
+  return paint('33', text);
+}
+
+/** Clears the terminal and moves to the top, so each run starts a fresh screen. */
+export function clearScreen(): String {
+  if (!colors) {
+    return '';
+  }
+  return `${esc}[2J${esc}[3J${esc}[H`;
+}
+
+/** How many columns `text` takes: a `length` counts UTF-8 bytes. */
+function width(text: String) {
+  var columns = 0;
+  for (var i = 0; i < text.length; i += 1) {
+    let byte = text.getByteAt(i);
+    // Continuation bytes, 0b10xxxxxx, don't start a new character.
+    if (byte < 0x80 || byte >= 0xc0) {
+      columns += 1;
+    }
+  }
+  return columns;
+}
+
+function spaces(count: i32) {
+  var result = '';
+  for (var i = 0; i < count; i += 1) {
+    result = `${result} `;
+  }
+  return result;
+}
+
+function repeat(text: String, count: i32) {
+  var result = '';
+  for (var i = 0; i < count; i += 1) {
+    result = `${result}${text}`;
+  }
+  return result;
+}
+
+function wrap(text: String, columns: i32): Array<String> {
+  let lines = new Array<String>();
+  var line = '';
+  for (let word in text.split(' ')) {
+    if (line == '') {
+      line = word;
+    } else if (width(line) + 1 + width(word) <= columns) {
+      line = `${line} ${word}`;
+    } else {
+      lines.push(line);
+      line = word;
+    }
+  }
+  if (line != '') {
+    lines.push(line);
+  }
+  return lines;
+}
+
+let balloonWidth = 40;
+
+/** Row `i` of a speech balloon around `text`, with its tail on the first line. */
+function balloonRow(text: Array<String>, i: i32) {
+  let border = repeat('─', balloonWidth + 2);
+  if (i == 0) {
+    return ` ╭${border}╮`;
+  }
+  if (i == text.length + 1) {
+    return ` ╰${border}╯`;
+  }
+  if (i > text.length) {
+    return '';
+  }
+  let line = text[i - 1];
+  let edge = if (i == 1) '─┤' else ' │';
+  return `${edge} ${line}${spaces(balloonWidth - width(line))} │`;
+}
+
+/** The guide's picture, with `words` in a speech balloon beside it. */
+export function speak(guide: Guide, words: String): String {
+  let text = wrap(words, balloonWidth);
+  var artWidth = 0;
+  for (let line in guide.art) {
+    if (width(line) > artWidth) {
+      artWidth = width(line);
+    }
+  }
+  var rows = text.length + 2;
+  if (guide.art.length > rows) {
+    rows = guide.art.length;
+  }
+  var out = '';
+  for (var i = 0; i < rows; i += 1) {
+    let art = if (i < guide.art.length) guide.art[i] else '';
+    let padding = spaces(artWidth - width(art));
+    out = `${out}  ${yellow(art)}${padding} ${balloonRow(text, i)}\n`;
+  }
+  return `${out}  ${dim(guide.name)}`;
+}
+
+/** A bar showing `done` of `total`. */
+export function progress(done: i32, total: i32): String {
+  let size = 30;
+  let filled = div(done * size, total);
+  return `${green(repeat('█', filled))}${dim(repeat('░', size - filled))}`;
+}
